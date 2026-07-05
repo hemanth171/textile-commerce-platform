@@ -3,29 +3,27 @@
 ```mermaid
 flowchart LR
 
-Merchant
+subgraph Users
+    merchant[Merchant]
+    customer[Customer]
+end
 
-Customer
+subgraph External Systems
+    telegram[Telegram]
+    payment[Payment Provider]
+    ai[AI Provider]
+    ocr[OCR Engine]
+end
 
-Telegram
+subgraph TCAP
+    platform[Textile Commerce Automation Platform]
+end
 
-Payment Provider
+merchant --> telegram
+customer --> telegram
+telegram --> platform
 
-AI Provider
-
-OCR Engine
-
-TCAP[Textile Commerce Automation Platform]
-
-Merchant --> Telegram
-
-Customer --> Telegram
-
-Telegram --> TCAP
-
-TCAP --> Payment Provider
-
-TCAP --> AI Provider
-
-TCAP --> OCR Engine
+platform --> payment
+platform --> ai
+platform --> ocr
 ```

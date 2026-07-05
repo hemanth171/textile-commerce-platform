@@ -1,23 +1,30 @@
 # Telegram Workflow
 
 ```mermaid
-flowchart TD
+flowchart LR
 
-Merchant
+subgraph Telegram
+    merchant[Merchant]
+    customer[Customer]
+    group[Telegram Group]
+    bot[Telegram Bot]
+end
 
-Telegram Group
+subgraph TCAP
+    adapter[Channel Adapter]
+    product[Product Module]
+    order[Order Module]
+    automation[Automation Module]
+end
 
-Telegram Bot
+merchant --> group
+customer --> group
 
-Channel Adapter
+group --> bot
+bot --> adapter
 
-Commerce Engine
+adapter --> product
+adapter --> order
 
-Merchant --> Telegram Group
-
-Telegram Group --> Telegram Bot
-
-Telegram Bot --> Channel Adapter
-
-Channel Adapter --> Commerce Engine
+order --> automation
 ```

@@ -57,38 +57,47 @@ The platform follows these principles.
 
 # AI Architecture
 
+# AI Processing Architecture
+
 ```mermaid
-flowchart TD
+flowchart LR
 
-Image
+subgraph Input
+    image[Product Image]
+end
 
-↓
+subgraph AI Module
+    vision[Vision Service]
+    metadata[Metadata Extraction]
+    prompt[Prompt Manager]
+    adapter[AI Provider Adapter]
+end
 
-Vision Service
+subgraph Providers
+    openai[OpenAI]
+    gemini[Gemini]
+    claude[Claude]
+    ollama[Ollama]
+end
 
-↓
+subgraph Output
+    product[Product Module]
+end
 
-Metadata Service
+image --> vision
+vision --> metadata
+metadata --> prompt
+prompt --> adapter
 
-↓
+adapter --> openai
+adapter --> gemini
+adapter --> claude
+adapter --> ollama
 
-Prompt Manager
-
-↓
-
-AI Provider Adapter
-
-↓
-
-AI Provider
-
-↓
-
-Structured Result
-
-↓
-
-Product Module
+openai --> product
+gemini --> product
+claude --> product
+ollama --> product
 ```
 
 ---
